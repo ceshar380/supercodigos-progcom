@@ -1,0 +1,23 @@
+int H, W;
+vector<string> grilla; // '#' es pared
+const int df[4] = {1, -1, 0, 0};
+const int dc[4] = {0, 0, 1, -1};
+
+// Pasos mínimos entre dos celdas, o -1 si no hay camino
+int bfsGrilla(int f0, int c0, int f1, int c1) {
+    vector<vector<int>> d(H, vector<int>(W, -1));
+    queue<pair<int,int>> q;
+    d[f0][c0] = 0;
+    q.push({f0, c0});
+    while (!q.empty()) {
+        auto [f, c] = q.front(); q.pop();
+        for (int k = 0; k < 4; k++) {
+            int nf = f + df[k], nc = c + dc[k];
+            if (nf < 0 || nf >= H || nc < 0 || nc >= W) continue;
+            if (grilla[nf][nc] == '#' || d[nf][nc] != -1) continue;
+            d[nf][nc] = d[f][c] + 1;
+            q.push({nf, nc});
+        }
+    }
+    return d[f1][c1];
+}
