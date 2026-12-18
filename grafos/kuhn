@@ -1,0 +1,32 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+const int MAXN = 100005;
+int nL, nR;
+vector<int> g[MAXN];  // g[u] = nodos de la derecha conectados con u (u de la izquierda)
+int mt[MAXN];         // mt[r] = nodo de la izquierda emparejado con r, o -1
+int usado[MAXN];      // usado[u] = número de la búsqueda en que se visitó u
+int tiempo = 0;       // número de la búsqueda actual
+
+bool kuhn(int u) {
+    if (usado[u] == tiempo) return false;   // ya visitado en ESTA búsqueda
+    usado[u] = tiempo;
+    for (int r : g[u])
+        if (mt[r] == -1 || kuhn(mt[r])) {
+            mt[r] = u;
+            return true;
+        }
+    return false;
+}
+
+int emparejamientoMaximo() {
+    fill(mt, mt + nR + 1, -1);
+    fill(usado, usado + nL + 1, 0);   // una sola vez
+    tiempo = 0;
+    int total = 0;
+    for (int u = 1; u <= nL; u++) {
+        tiempo++;                     // reemplaza al fill de cada búsqueda
+        if (kuhn(u)) total++;
+    }
+    return total;
+}
